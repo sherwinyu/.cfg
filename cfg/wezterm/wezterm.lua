@@ -1,6 +1,14 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 
+-- A GUI launched by Claude can inherit its child-session markers. Do not
+-- propagate them to independent panes: Claude otherwise disables transcript
+-- persistence and the Left-arrow shortcut to agent view (WEZ-06).
+config.set_environment_variables = {
+	CLAUDE_CODE_CHILD_SESSION = "",
+	CLAUDECODE = "",
+}
+
 -- Font configuration
 config.font = wezterm.font("JetBrains Mono", { weight = "Regular" })
 config.font_size = 13.0

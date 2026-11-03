@@ -85,6 +85,23 @@ This table is a locator for maintainers. The stories above are the contract; the
 
 Claude Code runs Bash commands in a sandbox that cannot write to the pane's tty, so `badge` and `badge.sh` are listed in `sandbox.excludedCommands` in `~/cfg/.claude/settings.local.json`.
 
+## Independent Claude sessions
+
+### WEZ-06 — Start Claude normally in a new pane
+
+**Story:** As someone whose terminal may have been launched by an agent, I can start Claude in a new pane with transcript saving and the Left-arrow agent view shortcut available.
+
+**Acceptance criteria**
+
+- New local panes receive empty `CLAUDE_CODE_CHILD_SESSION` and `CLAUDECODE` markers, even when the WezTerm GUI inherited them from Claude.
+- A fresh Claude session does not show the inherited-child-marker transcript warning; with agent view enabled, Left on an empty prompt opens it.
+- Existing shells and Claude sessions keep their state; the change applies to newly spawned processes.
+- Child processes launched by Claude itself can still receive the markers Claude sets for them.
+
+| Story | Commands / bindings | Implementation |
+| --- | --- | --- |
+| WEZ-06 | New tab/pane, then `claude`; Left on an empty prompt | `config.set_environment_variables` in `wezterm.lua` |
+
 ## Changing an implementation
 
 1. Read the affected stories before changing a handler, key binding, script, or user var.
