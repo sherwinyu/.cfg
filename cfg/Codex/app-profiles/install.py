@@ -5,9 +5,9 @@ import plistlib
 import shutil
 
 source = pathlib.Path(__file__).resolve().parent
-bundle = pathlib.Path.home() / "Applications/ChatGPT Work.app"
+bundle = pathlib.Path.home() / "Applications/ChatGPT GAMMA.app"
 contents = bundle / "Contents"
-identifier = "local.sherwin.chatgpt-work-launcher"
+identifier = "local.sherwin.chatgpt-gamma-launcher"
 if bundle.exists():
     info = contents / "Info.plist"
     if not info.exists() or plistlib.loads(info.read_bytes()).get("CFBundleIdentifier") != identifier:
@@ -24,15 +24,15 @@ launcher.symlink_to(source / "launch-work.sh")
 
 metadata = {
     "CFBundleIdentifier": identifier,
-    "CFBundleName": "ChatGPT Work",
-    "CFBundleDisplayName": "ChatGPT Work",
+    "CFBundleName": "ChatGPT GAMMA",
+    "CFBundleDisplayName": "ChatGPT GAMMA",
     "CFBundleExecutable": "launch-work",
     "CFBundlePackageType": "APPL",
     "CFBundleVersion": "1",
     "CFBundleShortVersionString": "1.0",
     "LSUIElement": True,
 }
-icon = pathlib.Path("/Applications/ChatGPT.app/Contents/Resources/electron.icns")
+icon = source / "gamma-icon.icns"
 if icon.exists():
     shutil.copyfile(icon, contents / "Resources/ChatGPT.icns")
     metadata["CFBundleIconFile"] = "ChatGPT.icns"
