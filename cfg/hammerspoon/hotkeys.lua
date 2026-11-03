@@ -304,7 +304,8 @@ hs.hotkey.bind(zoot, "-", function()
 end)
 
 hs.hotkey.bind(zoot, "/", function()
-	ToggleApp("Conductor")
+	-- Both ChatGPT profiles share a bundle ID; the launcher selects the work profile.
+	hs.execute('/usr/bin/open "$HOME/Applications/ChatGPT GAMMA.app"')
 end)
 
 hs.hotkey.bind(zoot, "v", function()
