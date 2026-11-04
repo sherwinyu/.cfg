@@ -1,15 +1,15 @@
--- Linear has tabs but no panes, so while it is frontmost the plain F18/F19
--- pane signals (D+U/I on the Apple keyboard, firmware keys on the ErgoDox)
--- become Linear's own previous/next tab: Cmd+Shift+[ / Cmd+Shift+].
--- Modified F18/F19 (Shift, Control) are left alone.
+-- While Linear is frontmost, the Shift+F18/F19 previous/next tab signals
+-- (D+Y/O on the Apple keyboard, the same keys on the ErgoDox) become Linear's
+-- own tab shortcuts: Cmd+Shift+[ / Cmd+Shift+]. Plain and Control F18/F19
+-- pass through untouched.
 local M = {}
 
 local LINEAR_BUNDLE_ID = "com.linear"
 local hotkeys = {
-	hs.hotkey.new({}, "f18", function()
+	hs.hotkey.new({ "shift" }, "f18", function()
 		hs.eventtap.keyStroke({ "cmd", "shift" }, "[", 0)
 	end),
-	hs.hotkey.new({}, "f19", function()
+	hs.hotkey.new({ "shift" }, "f19", function()
 		hs.eventtap.keyStroke({ "cmd", "shift" }, "]", 0)
 	end),
 }

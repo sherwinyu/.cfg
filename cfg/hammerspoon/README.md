@@ -82,11 +82,11 @@ handling Control+Command+C; this configuration does not define that copy action.
 
 ## Linear tab switching
 
-While Linear is frontmost, plain `F18` / `F19` (the pane prev/next signals from
-the Karabiner D layer or the ErgoDox) send `Cmd+Shift+[` / `Cmd+Shift+]`,
-Linear's previous/next tab. The hotkeys are enabled only while Linear
-(`com.linear`) is active, so WezTerm, Cursor and Arc still receive F18/F19.
-`Shift`/`Ctrl` variants pass through untouched. See `linear-keys.lua`.
+While Linear is frontmost, `Shift+F18` / `Shift+F19` (the previous/next tab
+signals, D+Y / D+O) send `Cmd+Shift+[` / `Cmd+Shift+]`, Linear's own tab
+shortcuts. The hotkeys are enabled only while Linear (`com.linear`) is active,
+so WezTerm, Cursor and Arc still receive the F18/F19 signals. Plain and
+Control variants pass through untouched. See `linear-keys.lua`.
 
 ## Peek at Linear issues and PRs
 
