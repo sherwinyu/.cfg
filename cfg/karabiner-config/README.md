@@ -14,3 +14,8 @@ Arc's native Settings > Shortcuts uses the same pair: `F18/F19` for
 Switch to previous/next Split View, and `Shift+F18/F19` for Previous/Next Tab.
 Go Back/Go Forward retain `Cmd+[` / `Cmd+]`. These Arc preferences are stored
 by Arc, not generated from this repository.
+
+Linear has tabs but no panes, so while it is frontmost Hammerspoon turns plain
+`F18/F19` into Linear's previous/next tab (`Cmd+Shift+[` / `Cmd+Shift+]`); see
+`../hammerspoon/linear-keys.lua`. This lives in Hammerspoon rather than here
+because Karabiner ignores the ErgoDox, whose F18/F19 come from firmware.

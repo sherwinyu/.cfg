@@ -34,6 +34,9 @@ hs.loadSpoon("MouseFollowsFocus"):start()
 local hotkeyWatcher = require("hotkeys")
 hotkeyWatcher:start()
 
+-- In Linear, F18/F19 (pane prev/next elsewhere) switch tabs via Cmd+Shift+[ / ].
+LinearKeys = require("linear-keys").start()
+
 -- Window navigation (center-point based)
 local windowNav = require("window-nav")
 windowNav.bindHotkeys(zoot)

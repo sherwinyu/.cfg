@@ -80,6 +80,14 @@ The shared handler is implemented in `clipboard-typing.lua` and bound in
 `hotkeys.lua`. The double-tap action depends on the active app
 handling Control+Command+C; this configuration does not define that copy action.
 
+## Linear tab switching
+
+While Linear is frontmost, plain `F18` / `F19` (the pane prev/next signals from
+the Karabiner D layer or the ErgoDox) send `Cmd+Shift+[` / `Cmd+Shift+]`,
+Linear's previous/next tab. The hotkeys are enabled only while Linear
+(`com.linear`) is active, so WezTerm, Cursor and Arc still receive F18/F19.
+`Shift`/`Ctrl` variants pass through untouched. See `linear-keys.lua`.
+
 ## Peek at Linear issues and PRs
 
 Select a Linear issue ID (`SHE-287`, `sherwin/she-287-fix`, a linear.app URL) or a
