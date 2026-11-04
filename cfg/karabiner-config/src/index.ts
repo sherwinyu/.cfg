@@ -60,18 +60,6 @@ writeToProfile("karabiner-config-profile", [
         }),
     ]),
   ),
-  rule("v held => opt+v").manipulators(
-    appleKeyboardOnly([
-      map("v")
-        .toIfAlone("v")
-        .toIfHeldDown("v", "left_option")
-        .toDelayedAction(toKey("vk_none"), toKey("vk_none"))
-        .parameters({
-          "basic.to_if_alone_timeout_milliseconds": 500,
-          "basic.to_if_held_down_threshold_milliseconds": 120,
-        }),
-    ]),
-  ),
   rule("' held => opt+v").manipulators(
     appleKeyboardOnly([
       map("'")
