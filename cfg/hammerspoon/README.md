@@ -40,9 +40,11 @@ or reload Hammerspoon.
 
 ## Paste a Wispr Flow transcript
 
-Click **Mouse 8** to copy the latest unarchived Wispr Flow transcript into the
-clipboard, then invoke the same clipboard-typing handler as Hyper+V. The action
-runs when Mouse 8 is released; Mouse 8 itself is consumed. It reads Wispr Flow's local
+Click **Mouse 8** or press **Hyper+1** to copy the latest unarchived Wispr Flow
+transcript into the clipboard, then invoke the same clipboard-typing handler as
+Hyper+V. Hyper+1 first switches audio to the MacBook microphone and headphones or
+speakers, then pastes. The Mouse 8 action runs when Mouse 8 is released; Mouse 8
+itself is consumed. It reads Wispr Flow's local
 `flow.sqlite` database asynchronously in read-only mode, preferring `editedText`,
 then `formattedText`, then `asrText` on the most recent history row.
 

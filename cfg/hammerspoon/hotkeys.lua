@@ -322,6 +322,8 @@ hs.hotkey.bind(hyper, "1", function()
 		"MacBook Air Microphone",
 	}
 	audio.setAudioConfig({ input = inputDevices, output = outputDevices })
+	-- Same action as Mouse 8: copy the latest Wispr Flow transcript, then type it.
+	require("wispr-transcript").typeLatest()
 end)
 
 hs.hotkey.bind(hyper, "2", function()
