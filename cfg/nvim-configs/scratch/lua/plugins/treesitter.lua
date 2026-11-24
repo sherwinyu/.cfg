@@ -64,6 +64,34 @@ return {
 		dependencies = {
 			"nvim-treesitter/nvim-treesitter-textobjects",
 		},
+		init = function()
+			-- Neovim 0.12 always passes query captures as node lists and ignores
+			-- `all = false`. The archived master branch still registers handlers
+			-- that expect single nodes (e.g. markdown `set-lang-from-info-string!`),
+			-- which crashes highlighting with "attempt to call method 'range'".
+			-- Adapt those legacy handlers before nvim-treesitter registers them.
+			if vim.fn.has("nvim-0.12") == 0 then
+				return
+			end
+			local query = vim.treesitter.query
+			local function adapt(register)
+				return function(name, handler, opts)
+					if type(opts) == "table" and opts.all == false then
+						local legacy = handler
+						handler = function(match, ...)
+							local single = {}
+							for id, nodes in pairs(match) do
+								single[id] = type(nodes) == "table" and nodes[#nodes] or nodes
+							end
+							return legacy(single, ...)
+						end
+					end
+					return register(name, handler, opts)
+				end
+			end
+			query.add_directive = adapt(query.add_directive)
+			query.add_predicate = adapt(query.add_predicate)
+		end,
 		config = function()
 			require("nvim-treesitter.configs").setup({
 				ensure_installed = { "lua", "vim", "vimdoc", "javascript", "typescript", "tsx", "python" },
