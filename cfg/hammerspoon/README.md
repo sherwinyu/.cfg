@@ -82,13 +82,15 @@ The shared handler is implemented in `clipboard-typing.lua` and bound in
 `hotkeys.lua`. The double-tap action depends on the active app
 handling Control+Command+C; this configuration does not define that copy action.
 
-## Linear tab switching
+## Tab switching in Linear and Notion
 
-While Linear is frontmost, `Shift+F18` / `Shift+F19` (the previous/next tab
-signals, D+Y / D+O) send `Cmd+Shift+[` / `Cmd+Shift+]`, Linear's own tab
-shortcuts. The hotkeys are enabled only while Linear (`com.linear`) is active,
-so WezTerm, Cursor and Arc still receive the F18/F19 signals. Plain and
-Control variants pass through untouched. See `linear-keys.lua`.
+While Linear or Notion is frontmost, `Shift+F18` / `Shift+F19` (the
+previous/next tab signals, D+Y / D+O) send that app's own tab shortcuts:
+`Cmd+Shift+[` / `Cmd+Shift+]` in Linear (`com.linear`), `Ctrl+Shift+Tab` /
+`Ctrl+Tab` in Notion (`notion.id`). The hotkeys are enabled only while one of
+those apps is active, so WezTerm, Rex, Cursor and Arc still receive the
+F18/F19 signals. Plain and Control variants pass through untouched. To add an
+app, add its bundle ID to `APPS` in `tab-keys.lua`.
 
 ## Peek at Linear issues and PRs
 

@@ -34,8 +34,8 @@ hs.loadSpoon("MouseFollowsFocus"):start()
 local hotkeyWatcher = require("hotkeys")
 hotkeyWatcher:start()
 
--- In Linear, F18/F19 (pane prev/next elsewhere) switch tabs via Cmd+Shift+[ / ].
-LinearKeys = require("linear-keys").start()
+-- In Linear and Notion, Shift+F18/F19 switch tabs via each app's own shortcuts.
+TabKeys = require("tab-keys").start()
 
 -- Window navigation (center-point based)
 local windowNav = require("window-nav")
