@@ -1,4 +1,4 @@
--- Select a Linear issue ID or GitHub PR/issue ref in WezTerm (or press the
+-- Select a Linear issue ID or GitHub PR/issue ref in WezTerm or Rex (or press the
 -- hotkey over one in any app) to see a popover. Text around the mouse is read
 -- with OCR (hover-peek/ocr.swift). Data comes from linear-cli and gh, cached on disk.
 local M = {}
@@ -6,8 +6,9 @@ local home = os.getenv("HOME")
 
 M.config = {
 	-- Apps that copy a mouse selection to the clipboard on release (WezTerm's
-	-- default); selecting a match there opens the popover immediately.
-	selectionApps = { "com.github.wez.wezterm" },
+	-- default; Rex with Copy on Selection on); selecting a match there opens the
+	-- popover immediately.
+	selectionApps = { "com.github.wez.wezterm", "com.superlogical.rex" },
 	-- Open Linear links in the desktop app (linear://) instead of the browser.
 	linearDesktop = true,
 	-- Looks up whatever is under the mouse in any app; press again to close.

@@ -120,10 +120,10 @@ hs.hotkey.bind(hyper, "x", function()
 end)
 
 hs.hotkey.bind({}, "F7", function()
-	ToggleApp("WezTerm")
+	ToggleApp("Rex", "com.superlogical.rex")
 end)
 hs.hotkey.bind(zoot, "7", function()
-	ToggleApp("WezTerm")
+	ToggleApp("Rex", "com.superlogical.rex")
 end)
 
 hs.hotkey.bind(zoot, "8", function()
