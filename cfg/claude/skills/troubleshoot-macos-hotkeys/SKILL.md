@@ -1,6 +1,6 @@
 ---
 name: troubleshoot-macos-hotkeys
-description: Diagnose and repair macOS keyboard shortcuts, remappings, and app-launch hotkeys across physical keyboards, macOS HID delivery, Karabiner-Elements, virtual HID devices, Hammerspoon, and target applications. Use when a hotkey or keyboard layer stops working; Caps Lock, Hyper, Meh, or Zoot remaps fail; Karabiner or Hammerspoon may be unhealthy; a shortcut works with literal modifiers but not a remapped key; or keyboard automation breaks after sleep, wake, login, upgrade, or permission changes.
+description: Diagnose and repair macOS keyboard shortcuts, remappings, and app-launch hotkeys across physical keyboards, macOS HID delivery, Karabiner-Elements, virtual HID devices, Hammerspoon, and target applications. Use when a hotkey or keyboard layer stops working; Caps Lock, Hyper, Meh, or Zoot remaps fail; Karabiner or Hammerspoon may be unhealthy; a shortcut works with literal modifiers but not a remapped key; or keyboard automation breaks after sleep, wake, login, upgrade, or permission changes. Also use when Homerow or another global keyboard tool opens but typed keys leak through to the app underneath, which points to macOS Secure Input.
 ---
 
 # Troubleshoot macOS Hotkeys
@@ -147,6 +147,50 @@ The repetition matters more than one stale log line around startup, sleep, or sh
 
 For Hammerspoon, use `hs -c` only if its IPC module is loaded. An inaccessible Hammerspoon message port does not prove Hammerspoon is unhealthy; IPC is optional. Prefer the boundary probe or Hammerspoon Console when IPC is unavailable.
 
+### 6. Check Secure Input when keys leak past a global capture tool
+
+Symptom: the trigger works (for example, Hyper+F opens Homerow's hints), but the keys typed next go to the app underneath. Global hotkeys and event taps may fail in every app at once. This usually means macOS Secure Input is on. While it is on, macOS disables other processes' keyboard event taps. The remapper and hotkey pipeline are fine, so don't restart Karabiner or edit config.
+
+Check it, outside any agent sandbox (a sandboxed process can read `False` while Secure Input is on):
+
+```bash
+python3 -c 'import ctypes,ctypes.util;print(bool(ctypes.cdll.LoadLibrary(ctypes.util.find_library("Carbon")).IsSecureEventInputEnabled()))'
+ioreg -l -w 0 -d 4 | grep -o '"kCGSSessionSecureInputPID"=[0-9]*'
+```
+
+**Do not trust the reported owner PID.** It is often stale. In two incidents it named `loginwindow` while the real holder was another app. To confirm it is stale, look at loginwindow's own calls (in zsh, `log` is a builtin, so call `/usr/bin/log`):
+
+```bash
+/usr/bin/log show --last 2h --style compact \
+  --predicate 'process == "loginwindow" AND eventMessage CONTAINS "CGSSetSecureEventInput"'
+```
+
+loginwindow logs more `1` calls than `0` calls on every unlock, even on healthy days, so the call acts as an on/off switch, not a counter. If its last call was `0`, loginwindow has released Secure Input and some other process holds it.
+
+Find the holder by quitting candidates one at a time and rechecking after each. Get the user's approval first, because quitting apps loses state. Most likely holders first:
+
+1. Chromium browsers (Google Chrome, Arc). They can keep the hold from a focused password field even when in the background. This was the culprit on 2026-10-29.
+2. Password managers, especially a locked 1Password (the culprit on 2026-10-05). Fully quit it with ⌘Q or `osascript -e 'quit app "1Password"'`. Closing its window does not quit it, and it may ignore the AppleScript quit; if so, use `kill -TERM <pid>`.
+3. Auth and identity apps (Okta Verify), and a leftover `coreautha` (Touch ID/password prompt) process.
+4. Electron apps with login fields (ChatGPT, Claude, Notion, Slack, WhatsApp, Linear), then launchers (Raycast, Alfred), and terminals with Secure Keyboard Entry enabled.
+
+To quit an app and recheck:
+
+```bash
+osascript -e 'tell application "Google Chrome" to quit'; sleep 2
+python3 -c 'import ctypes,ctypes.util;print(bool(ctypes.cdll.LoadLibrary(ctypes.util.find_library("Carbon")).IsSecureEventInputEnabled()))'
+```
+
+Stop at the first app whose exit turns Secure Input off. Report which app was the culprit and which apps you quit along the way, so the user can reopen them.
+
+These did not help when another app held Secure Input:
+
+- locking and unlocking
+- relaunching the app the owner PID named
+- killing `coreautha`
+
+Logging out always clears Secure Input, but it doesn't identify the cause.
+
 ## Recovery Ladder
 
 Apply recovery only after identifying the failed side.
@@ -241,6 +285,9 @@ State deeper causes conservatively. For example:
 ## Quick Decision Guide
 
 ```text
+Trigger works, but the next keys go to the underlying app
+  └─ Secure Input on? → bisect holders by quitting apps (ignore the owner PID)
+
 Physical remap fails
   ├─ Literal final chord works
   │    └─ Investigate Karabiner and everything upstream
