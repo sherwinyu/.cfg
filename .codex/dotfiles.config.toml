@@ -1,6 +1,6 @@
 #:schema https://developers.openai.com/codex/config-schema.json
 
-model = "gpt-6-sol"
+model = "gpt-6-astra"
 model_reasoning_effort = "high"
 service_tier = "fast"
 notify = ["/Users/sherwin/cfg/Codex/notify.sh"]
@@ -54,10 +54,7 @@ js_repl = false
 [mcp_servers.openaiDeveloperDocs]
 url = "https://developers.openai.com/mcp"
 
-[tui]
-screen_reader_detection_done = true
-
 [tui.model_availability_nux]
 "gpt-5.6-sol" = 2
 gpt-6-astra = 4
-"gpt-6.1-sol" = 2
+"gpt-6.1-sol" = 4

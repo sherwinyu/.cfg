@@ -1,1 +1,8 @@
 sandbox_mode = "workspace-write"
+
+[mcp_servers.benepass]
+command = "npx"
+args = [
+    "-y",
+    "benepass-mcp",
+]

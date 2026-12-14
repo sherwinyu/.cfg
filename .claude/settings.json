@@ -29,6 +29,7 @@
       "WebFetch(domain:wezterm.org)"
     ]
   },
+  "model": "fable",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -37,6 +38,17 @@
           {
             "type": "command",
             "command": "/Users/sherwin/cfg/claude/hooks/set-pane-prompt.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
@@ -52,10 +64,22 @@
       "/Users/sherwin/cfg/wezterm/badge.sh"
     ]
   },
+  "feedbackDrafts": "notify",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "fastMode": true,
+  "promptSuggestionEnabled": false,
   "tui": "fullscreen",
+  "timeFormat": "24-hour",
   "skipDangerousModePermissionPrompt": true,
   "theme": "auto",
-  "preferredNotifChannel": "terminal_bell",
+  "preferredNotifChannel": "auto",
+  "autoContinueAtUsageLimit": true,
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
   "notifications": {
     "enabled": true,
     "bell_on_completion": true,
@@ -98,6 +122,5 @@
       "decision_needed": "User decision needed",
       "review_required": "Please review completed work"
     }
-  },
-  "fastMode": true
+  }
 }
