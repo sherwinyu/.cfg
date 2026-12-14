@@ -58,6 +58,7 @@ Always trigger notifications in these scenarios:
 ├── karabiner-config/          # Karabiner config
 ├── hammerspoon/               # Hammerspoon config
 ├── zsh/                       # Zsh config
+├── rex/                       # Rex terminal key bindings (init.lua)
 ├── agents/AGENTS.md           # Global user preferences for all agent sessions
 │                              #   (~/.claude/CLAUDE.md and ~/.codex/AGENTS.md link here)
 ├── AGENTS.md                  # This file: instructions for working in this repo
@@ -67,6 +68,7 @@ Always trigger notifications in these scenarios:
 Symlinks:
 ```
 ~/.config/wezterm → ~/cfg/wezterm
+~/.config/rex → ~/cfg/rex
 # Other symlinks as needed
 ```
 
