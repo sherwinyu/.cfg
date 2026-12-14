@@ -1,3 +1,29 @@
+local function toggleRunningApp(app)
+	print("ToggleApp:", app:title(), "pid:", app:pid(), "frontmost:", app:isFrontmost())
+	if app:isFrontmost() then
+		app:hide()
+		-- Some apps (e.g. Arc) ignore programmatic hide; fall back to Cmd+H
+		hs.timer.doAfter(0.05, function()
+			if app:isFrontmost() then
+				hs.eventtap.keyStroke({"cmd"}, "h")
+			end
+		end)
+	else
+		-- Bring to foreground if minimized or hidden
+		if app:isHidden() then
+			app:unhide()
+		end
+		-- Unminimize all windows if minimized
+		local windows = app:allWindows()
+		for _, window in ipairs(windows) do
+			if window:isMinimized() then
+				window:unminimize()
+			end
+		end
+		app:activate()
+	end
+end
+
 function ToggleApp(appName, bundleID)
 	local app = nil
 	if bundleID then
@@ -29,29 +55,7 @@ function ToggleApp(appName, bundleID)
 	end
 
 	if app then
-		print("ToggleApp:", appName, "found:", app:title(), "pid:", app:pid(), "frontmost:", app:isFrontmost())
-		if app:isFrontmost() then
-			app:hide()
-			-- Some apps (e.g. Arc) ignore programmatic hide; fall back to Cmd+H
-			hs.timer.doAfter(0.05, function()
-				if app:isFrontmost() then
-					hs.eventtap.keyStroke({"cmd"}, "h")
-				end
-			end)
-		else
-			-- Bring to foreground if minimized or hidden
-			if app:isHidden() then
-				app:unhide()
-			end
-			-- Unminimize all windows if minimized
-			local windows = app:allWindows()
-			for _, window in ipairs(windows) do
-				if window:isMinimized() then
-					window:unminimize()
-				end
-			end
-			app:activate()
-		end
+		toggleRunningApp(app)
 	else
 		-- Start the app if it's not running
 		if bundleID then
@@ -271,8 +275,7 @@ hs.hotkey.bind(zoot, ";", function()
 end)
 
 hs.hotkey.bind(zoot, ",", function()
-	-- ChatGPT Classic and its helper have similar names to the current app.
-	ToggleApp("ChatGPT", "com.openai.codex")
+	require("chatgpt-personal").toggle(toggleRunningApp)
 end)
 
 hs.hotkey.bind(zoot, ".", function()

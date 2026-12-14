@@ -5,6 +5,14 @@ Open `~/Applications/ChatGPT GAMMA.app` for the separate work profile. The GAMMA
 launcher has a blue icon and a distinct Finder/Spotlight name. Both profiles
 can run together.
 
+Hammerspoon's **Zoot + comma** toggles only the personal instance; **Zoot + /**
+opens the GAMMA work launcher. The personal shortcut checks each main process's
+launch arguments instead of selecting the first shared bundle ID. It recognizes
+the ordinary app launch and an explicit personal `--user-data-dir`; if process
+inspection fails or arguments are unfamiliar, it alerts rather than guessing.
+When personal is closed, it launches the signed app with `CODEX_HOME=~/.codex`
+and both Electron data overrides set to `~/Library/Application Support/Codex`.
+
 ## Install or refresh the launcher
 
 ```sh
