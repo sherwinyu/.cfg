@@ -29,7 +29,7 @@
       "WebFetch(domain:wezterm.org)"
     ]
   },
-  "model": "fable",
+  "model": "opus",
   "hooks": {
     "UserPromptSubmit": [
       {
